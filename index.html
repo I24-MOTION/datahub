@@ -30,8 +30,9 @@
     <div class="wrap bar">
       <a class="brand" href="./">I-24 MOTION</a>
       <nav aria-label="Main">
-        <a class="active" href="#datasets">Datasets</a>
-        <a href="https://github.com/I24-MOTION/I24M_documentation" target="_blank" rel="noopener">Documentation<svg class="small"><use href="#external"/></svg></a>
+        <a href="#datasets">Datasets</a>
+        <a href="#tools">Tools</a>
+        <a href="https://github.com/I24-MOTION/I24M_documentation" target="_blank" rel="noopener" aria-label="Documentation"><span>Documentation</span><span class="short">Docs</span><svg class="small"><use href="#external"/></svg></a>
         <a href="https://github.com/I24-MOTION" target="_blank" rel="noopener" aria-label="I-24 MOTION on GitHub"><svg><use href="#github"/></svg><span>GitHub</span></a>
       </nav>
     </div>
@@ -41,7 +42,7 @@
       <div class="wrap">
         <div class="location"><svg><use href="#pin"/></svg>Nashville, Tennessee</div>
         <h1>Open Data Hub</h1>
-        <p>Explore traffic datasets and research from the I-24&nbsp;MOTION testbed on Interstate 24.</p>
+        <p>Explore traffic datasets, research papers and analysis tools from I-24&nbsp;MOTION.</p>
       </div>
     </section>
     <section id="datasets" class="wrap" aria-labelledby="heading">
@@ -70,6 +71,21 @@
       <div id="results"></div>
       <div id="empty" hidden><h3>No matching datasets</h3><p>Try another keyword or change the filters.</p><button class="primary" type="button">Clear filters</button></div>
       <p class="note">Years indicate paper publication dates. See each dataset’s documentation for access and citation requirements.</p>
+    </section>
+    <section id="tools" class="wrap" aria-labelledby="tools-heading">
+      <h2 id="tools-heading">Tools</h2>
+      <div class="tools-grid">
+        <div class="tool">
+          <h3>Virtual Trajectories</h3>
+          <p>Use VT-tools to calculate traffic speeds across time and distance, then generate virtual vehicle paths from those speeds.</p>
+          <a href="https://github.com/I24-MOTION/VT_tools" target="_blank" rel="noopener" aria-label="View Virtual Trajectories on GitHub">View on GitHub <svg class="small"><use href="#external"/></svg></a>
+        </div>
+        <div class="tool">
+          <h3>Wave Analysis</h3>
+          <p>Identify stop-and-go waves in INCEPTION data and track how their fronts and tails move through traffic.</p>
+          <a href="https://github.com/I24-MOTION/wave-analysis" target="_blank" rel="noopener" aria-label="View Wave Analysis on GitHub">View on GitHub <svg class="small"><use href="#external"/></svg></a>
+        </div>
+      </div>
     </section>
   </main>
   <footer>
