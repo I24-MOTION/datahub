@@ -15,5 +15,5 @@ The catalog links to data maintained by the project. Access and citation terms a
 - The INCEPTION preview comes from the roadway coordinate example in the [v1.x data documentation](https://github.com/I24-MOTION/I24M_documentation). See the [I-24 MOTION system paper](https://doi.org/10.1016/j.trc.2023.104311).
 - The I24-3D image is a camera view from the [I24-3D montage](https://github.com/I24-MOTION/I24-3D-dataset/blob/main/readme_im/tile.png).
 - The I24-V preview comes from the [I24-V detection example](https://github.com/I24-MOTION/i24-video-dataset-utils/blob/main/readme_im/detections_and_gps.png). [MIT license](assets/video-license.txt).
-- Both time-space charts use the [lane 1 sample](https://github.com/I24-MOTION/wave-analysis/tree/main/demo_data) from [wave-analysis](https://github.com/I24-MOTION/wave-analysis). Color represents speed along each virtual trajectory. See [VT-tools](https://github.com/I24-MOTION/VT_tools) and the [wave-analysis license](assets/wave-license.txt).
+- The Tools section links to [VT-tools](https://github.com/I24-MOTION/VT_tools) and [Wave Analysis](https://github.com/I24-MOTION/wave-analysis).
 - [Inter](https://rsms.me/inter/) is bundled under the [SIL Open Font License](assets/inter-license.txt).

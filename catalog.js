@@ -12,18 +12,6 @@ const datasets = [
     access: "Sign in to the I-24 MOTION data portal and look for INCEPTION v1.0. The JSON files include vehicle position over time, dimensions and class.",
   },
   {
-    name: "Virtual Trajectories", year: 2024, image: "trajectories",
-    description: "Simulated vehicle paths through speed fields derived from INCEPTION data.",
-    uses: ["Travel time", "Speed variability"],
-    paper: "Virtual trajectories for I-24 MOTION: data and tools",
-    publication: "Ji et al. · IEEE FISTS",
-    url: "https://arxiv.org/abs/2311.10888",
-    docs: "VT_tools",
-    access: "Explore the lane 1 sample from November 22, 2022. Each row gives time, position, speed and a virtual vehicle ID. Use VT-tools to generate more trajectories from INCEPTION data.",
-    data: org + "wave-analysis/blob/main/demo_data/vt_lane_1.csv",
-    action: "View sample CSV",
-  },
-  {
     name: "I24-3D", year: 2023, image: "3d",
     description: "Multi-camera video with hand-labeled 3D bounding boxes for 720 vehicles.",
     uses: ["3D detection", "Vehicle tracking"],
@@ -42,18 +30,6 @@ const datasets = [
     url: "https://doi.org/10.1109/WACV57701.2024.00447",
     docs: "i24-video-dataset-utils",
     access: "Look for I24-V in the I-24 MOTION data portal. The dataset includes vehicle detections and corrected GPS tracks for evaluating tracking across overlapping camera views.",
-  },
-  {
-    name: "Stop-and-Go Wave Clusters", year: 2026, image: "waves",
-    description: "Wave fronts and tails identified in four lanes of I-24 traffic on November 22, 2022.",
-    uses: ["Traffic flow", "Congestion waves"],
-    paper: "Scalable analysis of stop-and-go waves: Representation, measurements and insights",
-    publication: "Ji et al. · Transportation Research Part C",
-    url: "https://doi.org/10.1016/j.trc.2025.105385",
-    docs: "wave-analysis",
-    access: "Open a lane folder to explore CSV files of wave fronts, tails and matched pairs. The accompanying figures show how waves move through traffic.",
-    data: org + "wave-analysis/tree/main/results/wave_cluster/2022-11-22",
-    action: "Browse files",
   },
 ];
 
