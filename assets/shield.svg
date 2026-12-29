@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
-  <path fill="#fff" stroke="#073b79" stroke-width="1.4" d="M30 3Q17 7 8 2C-7 24 6 49 30 58C54 49 67 24 52 2Q43 7 30 3Z"/>
-  <path fill="#cf2035" d="M30 5Q18 9 9 5Q5 10 4 17H56Q55 10 51 5Q42 9 30 5"/>
-  <path fill="#00529b" d="M4 19H56Q56 44 30 55Q4 44 4 19"/>
-  <g font-family="Arial,sans-serif" text-anchor="middle" font-weight="bold" fill="#fff">
-    <text x="30" y="14.8" font-size="7" letter-spacing=".17">INTERSTATE</text>
-    <text x="30" y="42" font-size="28" letter-spacing="-1">24</text>
-  </g>
-</svg>
