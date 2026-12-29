@@ -23,7 +23,7 @@ const datasets = [
     year: 2023,
     image: "inception.webp",
     description: "Anonymized vehicle trajectories across 4.2 miles of Interstate 24.",
-    uses: ["Traffic flow", "Lane changes"],
+    uses: ["Speed field", "Traffic waves"],
     paper: "I-24 MOTION: An instrument for freeway traffic science",
     publication: "Gloudemans et al. · Transportation Research Part C",
     url: "https://doi.org/10.1016/j.trc.2023.104311",
