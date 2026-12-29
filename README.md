@@ -1,6 +1,8 @@
 # I-24 MOTION Open Data Hub
 
-Open `index.html` in a browser. The site is static and works directly from the repository or on GitHub Pages. No build or installation is required.
+[Open the Data Hub](https://i24-motion.github.io/datahub/). To preview a local copy, open `index.html` in a browser. No build or installation is required.
+
+GitHub Pages publishes the root of `main`. After pushing changes, check the [deployment status](https://github.com/I24-MOTION/datahub/actions). The Pages settings only need to be configured once.
 
 ## Add a dataset
 
