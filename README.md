@@ -1,12 +1,39 @@
 # I-24 MOTION Open Data Hub
 
-[Open the catalog](https://i24-motion.github.io/datahub/)
+Open `index.html` in a browser. The site is static and works directly from the repository or on GitHub Pages. No build or installation is required.
 
-The site runs as static HTML, CSS, and JavaScript. GitHub Pages serves the root of `main`. Open `index.html` locally or serve this directory with `python -m http.server 3000`.
+## Add a dataset
 
-## Updating datasets
+1. Open [datasets.js](datasets.js). Copy the template inside the block comment at the top, from `{` through `},`.
+2. Paste it inside `const datasets = [ ... ]` in the order you want it displayed. Keep the trailing comma. Replace the example values and delete any unused optional lines.
+3. If you include a preview, put the image in [assets/](assets/) and set `image` to its exact filename, including the extension.
+4. Save and refresh `index.html`. Check the new card, paper link and data access instructions. The dataset count, filters, search, grid, list and details update from the same record.
 
-Edit the `datasets` array in [catalog.js](catalog.js). Each entry includes the paper publication year, title, description, use cases, citation, I-24 MOTION repository name, and access instructions. Supply a `data` URL and `action` label for entries accessed outside the project data portal. Store each preview as `assets/<image>.webp`. Filters and the dataset count update automatically.
+Edit or remove a record in the same file. The Tools section stays independent in `index.html`.
+
+### Record fields
+
+| Field | What to enter |
+| --- | --- |
+| `name` | A unique dataset name |
+| `year` | The paper publication year as a number, such as `2024` |
+| `description` | A short plain-text summary for the card |
+| `uses` | One or more labels, such as `["Traffic flow", "Lane changes"]`. Reuse existing spelling to share a filter. |
+| `paper` | Full paper title |
+| `publication` | Authors and venue, such as `Ji et al. · IEEE FISTS` |
+| `url` | Full paper or DOI link |
+| `access` | Instructions for accessing the dataset |
+| `image` | Optional WebP, JPEG or PNG filename. A wide image works best. |
+| `docs` | Optional full documentation URL |
+| `data` | Optional full dataset URL. Defaults to the [I-24 MOTION portal](https://i24motion.org/data). |
+| `action` | Optional button label. Defaults to “Data portal”. |
+
+### Optional checks and standalone export
+
+With Node.js 20 or newer, run these commands in the project folder. No packages are needed.
+
+- `node scripts/check-datasets.js` checks for missing or unknown fields, duplicate names, invalid years, malformed URLs, empty or repeated use cases and missing image files. It does not contact external websites.
+- `node scripts/export.js` runs those checks and creates `datahub.html` with the data, styles, images and scripts embedded. Regenerate this copy after changes. Edit the source files to keep your changes.
 
 The catalog links to data maintained by the project. Access and citation terms are set by the respective sources.
 

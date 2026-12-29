@@ -73,6 +73,9 @@ article,.tool { background: white; border: 1px solid var(--border); box-shadow: 
 .tool a:hover { text-decoration: underline }
 .cover { position: relative; aspect-ratio: 2.38; background: var(--navy) }
 .cover img { position: absolute; width: 100%; height: 100%; object-fit: cover }
+#results:not(.list) .cover:not(:has(img)) { aspect-ratio: auto; height: 48px; background: none }
+.cover:not(:has(img)) .badge { background: #eaf3fc; box-shadow: none }
+article,dialog { overflow-wrap: anywhere }
 .badge { position: absolute; left: 15px; top: 15px; gap: 6px; padding: 5px 10px; background: #fff; border-radius: 6px; font-weight: 680; font-size: 13px; box-shadow: 0 1px 6px #00295026 }
 .badge svg { width: 15px; height: 15px }
 .info { padding: 20px 22px 23px; flex: 1; display: flex; flex-direction: column }

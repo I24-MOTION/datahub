@@ -1,37 +1,4 @@
-const org = "https://github.com/I24-MOTION/";
 const portal = "https://i24motion.org/data";
-const datasets = [
-  {
-    name: "I-24 MOTION INCEPTION", year: 2023, image: "inception",
-    description: "Anonymized vehicle trajectories across 4.2 miles of Interstate 24.",
-    uses: ["Traffic flow", "Lane changes"],
-    paper: "I-24 MOTION: An instrument for freeway traffic science",
-    publication: "Gloudemans et al. · Transportation Research Part C",
-    url: "https://doi.org/10.1016/j.trc.2023.104311",
-    docs: "I24M_documentation",
-    access: "Sign in to the I-24 MOTION data portal and look for INCEPTION v1.0. The JSON files include vehicle position over time, dimensions and class.",
-  },
-  {
-    name: "I24-3D", year: 2023, image: "3d",
-    description: "Multi-camera video with hand-labeled 3D bounding boxes for 720 vehicles.",
-    uses: ["3D detection", "Vehicle tracking"],
-    paper: "The Interstate-24 3D Dataset: a new benchmark for 3D multi-camera vehicle tracking",
-    publication: "Gloudemans et al. · BMVC",
-    url: "https://arxiv.org/abs/2308.14833",
-    docs: "I24-3D-dataset",
-    access: "Look for I24-3D in the I-24 MOTION data portal. The benchmark covers three scenes with overlapping views from 16 or 17 cameras. See the documentation for annotation formats and evaluation tools.",
-  },
-  {
-    name: "I24-V", year: 2024, image: "video",
-    description: "Synchronized HD video from 234 cameras with GPS data for 270 vehicle passes.",
-    uses: ["Vehicle tracking", "Computer vision"],
-    paper: "So you think you can track?",
-    publication: "Gloudemans et al. · IEEE/CVF WACV",
-    url: "https://doi.org/10.1109/WACV57701.2024.00447",
-    docs: "i24-video-dataset-utils",
-    access: "Look for I24-V in the I-24 MOTION data portal. The dataset includes vehicle detections and corrected GPS tracks for evaluating tracking across overlapping camera views.",
-  },
-];
 
 const find = selector => document.querySelector(selector);
 const search = find('input[type="search"]');
@@ -41,32 +8,38 @@ const results = find("#results");
 const dialog = find("dialog");
 const views = document.querySelectorAll(".views button");
 
+function escapeText(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
 function icon(id) {
   return `<svg aria-hidden="true" class="${id === "external" ? "small" : ""}"><use href="#${id}"/></svg>`;
 }
 
-function link(url, text, style = "") {
-  return `<a href="${url}" target="_blank" rel="noopener" class="${style}">${text} ${icon("external")}</a>`;
+function link(url, text, style = "", prefix = "") {
+  if (!/^https?:\/\//i.test(url)) return "";
+  return `<a href="${escapeText(url)}" target="_blank" rel="noopener" class="${style}">${prefix}${escapeText(text)} ${icon("external")}</a>`;
 }
 
 function tags(item) {
   return `<span class="eyebrow">Use cases</span>
-    <div class="tags">${item.uses.map(tag => `<span>${tag}</span>`).join("")}</div>`;
+    <div class="tags">${item.uses.map(tag => `<span>${escapeText(tag)}</span>`).join("")}</div>`;
 }
 
 function showDetails(item) {
   find("#details").innerHTML = `
-    <span class="eyebrow">${item.year} · I-24 MOTION</span>
-    <h2 id="detail-title">${item.name}</h2>
-    <p>${item.description}</p>
+    <span class="eyebrow">${escapeText(item.year)} · I-24 MOTION</span>
+    <h2 id="detail-title">${escapeText(item.name)}</h2>
+    <p>${escapeText(item.description)}</p>
     ${tags(item)}
     <span class="eyebrow">Research paper</span>
     ${link(item.url, item.paper)}
-    <p>${item.publication} · ${item.year}</p>
+    <p>${escapeText(item.publication)} · ${escapeText(item.year)}</p>
     <span class="eyebrow">Data access</span>
-    <p>${item.access}</p>
+    <p>${escapeText(item.access)}</p>
     <div class="actions">
-      ${link(org + item.docs, "Documentation")}
+      ${link(item.docs, "Documentation")}
       ${link(item.data || portal, item.action || "Data portal", "primary")}
     </div>`;
   dialog.showModal();
@@ -77,19 +50,25 @@ function card(item) {
   const article = document.createElement("article");
   article.innerHTML = `
     <div class="cover">
-      <img src="assets/${item.image}.webp" alt="">
-      <span class="badge" title="Publication year">${icon("calendar")}${item.year}</span>
+      <span class="badge" title="Publication year">${icon("calendar")}${escapeText(item.year)}</span>
     </div>
     <div class="info">
-      <h3>${item.name}</h3>
-      <p>${item.description}</p>
+      <h3>${escapeText(item.name)}</h3>
+      <p>${escapeText(item.description)}</p>
       ${tags(item)}
     </div>
     <div class="actions">
-      ${link(item.url, icon("paper") + "Paper", "paper")}
+      ${link(item.url, "Paper", "paper", icon("paper"))}
       <button class="primary" type="button" aria-haspopup="dialog">View dataset ${icon("arrow")}</button>
     </div>`;
-  article.querySelector("a").setAttribute("aria-label", "Paper for " + item.name);
+  if (item.image) {
+    const image = new Image();
+    image.alt = "";
+    image.onerror = () => image.remove();
+    image.src = item.image.startsWith("data:image/") ? item.image : "assets/" + encodeURIComponent(item.image);
+    article.querySelector(".cover").prepend(image);
+  }
+  article.querySelector("a")?.setAttribute("aria-label", "Paper for " + item.name);
   article.querySelector("button").setAttribute("aria-label", "View dataset " + item.name);
   article.querySelector("button").addEventListener("click", () => showDetails(item));
   return article;
