@@ -54,6 +54,20 @@ const datasets = [
     docs: "https://github.com/I24-MOTION/i24-video-dataset-utils",
     access: "Look for I24-V in the I-24 MOTION data portal. The dataset includes vehicle detections and corrected GPS tracks for evaluating tracking across overlapping camera views.",
   },
+  {
+    name: "FT-AED",
+    year: 2024,
+    image: "ft-aed.webp",
+    description: "Lane-level radar data, crash reports and anomaly labels for 18 miles of I-24.",
+    uses: ["Anomaly detection", "Incident detection"],
+    paper: "FT-AED: Benchmark Dataset for Early Freeway Traffic Anomalous Event Detection",
+    publication: "Coursey et al. · NeurIPS",
+    url: "https://arxiv.org/abs/2406.15283",
+    access: "Explore the data in the interactive viewer or download nashville_freeway_anomaly.csv from the documentation repository. The file contains 30-second measurements of speed, volume and occupancy across four lanes on weekday mornings in October 2023. The dashed line in the preview marks a crash report.",
+    docs: "https://github.com/acoursey3/freeway-anomaly-data",
+    data: "https://acoursey3.github.io/ft-aed/",
+    action: "Explore data",
+  },
 ];
 
 // Share the same records with the optional Node.js maintenance scripts.

@@ -44,5 +44,6 @@ The catalog links to data maintained by the project. Access and citation terms a
 - The INCEPTION preview comes from the roadway coordinate example in the [v1.x data documentation](https://github.com/I24-MOTION/I24M_documentation). See the [I-24 MOTION system paper](https://doi.org/10.1016/j.trc.2023.104311).
 - The I24-3D image is a camera view from the [I24-3D montage](https://github.com/I24-MOTION/I24-3D-dataset/blob/main/readme_im/tile.png).
 - The I24-V preview comes from the [I24-V detection example](https://github.com/I24-MOTION/i24-video-dataset-utils/blob/main/readme_im/detections_and_gps.png). [MIT license](assets/video-license.txt).
+- The FT-AED preview plots [October 5, 2023 sensor data](https://acoursey3.github.io/ft-aed/day_data/day4.csv) from [Coursey et al.](https://arxiv.org/abs/2406.15283). Time runs left to right, with one row per mile marker. Warm colors show lower average speeds across the four lanes. The dashed line marks the crash report at 8:18 a.m. [BSD 3-Clause license](assets/ft-aed-license.txt).
 - The Tools section links to [VT-tools](https://github.com/I24-MOTION/VT_tools) and [Wave Analysis](https://github.com/I24-MOTION/wave-analysis).
 - [Inter](https://rsms.me/inter/) is bundled under the [SIL Open Font License](assets/inter-license.txt).
