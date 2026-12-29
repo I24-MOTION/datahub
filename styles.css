@@ -91,8 +91,7 @@ h3 { font-size: 21px; line-height: 1.32; letter-spacing: -.55px; font-weight: 72
 .primary { background: var(--blue); color: #fff; border-radius: 7px; padding: 10px 15px; font-size: 14px; font-weight: 600; line-height: 1.45 }
 .primary:hover { background: #003d77 }
 .primary svg { width: 17px; height: 17px }
-.note,footer { font-size: 13px; color: var(--muted) }
-.note { margin-top: 25px }
+footer { font-size: 13px; color: var(--muted) }
 footer { border-top: 1px solid var(--border) }
 footer .wrap { justify-content: space-between; padding: 23px 0 }
 #empty { text-align: center; padding: 50px 0 }
